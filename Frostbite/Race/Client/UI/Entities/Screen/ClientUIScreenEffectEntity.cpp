@@ -126,12 +126,12 @@ void ClientUIScreenEffectEntity::update(const UpdateInfo& info)
 
 void ClientUIScreenEffectEntity::ApplyPatches()
 {
-    // increase size of fb::ClientUIScreenEffectEntity from 0x78 to 0xB0
+    // increase size of fb::ClientUIScreenEffectEntity from 0x78 to 0xC0 (must match sizeof(ClientUIScreenEffectEntity))
     // with this we can add extra fields for interpolation
     {
-        uint8_t patch1[] = { 0xB0 };
+        uint8_t patch1[] = { 0xC0 };
         PatchBytes(0x1409873A1, patch1, sizeof(patch1));
-        uint8_t patch2[] = { 0xB0 };
+        uint8_t patch2[] = { 0xC0 };
         PatchBytes(0x141FC059A, patch2, sizeof(patch2));
     }
 
